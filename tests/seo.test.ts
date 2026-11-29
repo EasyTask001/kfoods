@@ -15,7 +15,7 @@ test('canonical site origin is configurable and never defaults to localhost', as
     'A central SEO module must exist',
   )
   const { resolveSiteUrl } = await import('../lib/seo')
-  assert.equal(resolveSiteUrl(undefined), 'https://kfoods.us')
+  assert.equal(resolveSiteUrl(undefined), 'https://www.kfoods.us')
   assert.equal(
     resolveSiteUrl('https://catalog.example/'),
     'https://catalog.example',
@@ -53,10 +53,8 @@ test('page metadata has route-specific canonical and consistent social previews'
   assert.ok(metadata.twitter && 'card' in metadata.twitter)
   assert.equal(metadata.twitter.card, 'summary_large_image')
   assert.equal(metadata.description, 'Explore the rice catalog.')
-  assert.match(
-    source('lib/seo.ts'),
-    /provisional fallback[\s\S]*NOT a verified deployment/,
-  )
+  assert.match(source('lib/seo.ts'), /Fallback is https:\/\/www\.kfoods\.us/)
+  assert.match(source('lib/seo.ts'), /Owner-confirmed 2026-11-29/)
 })
 
 test('product schema preserves catalog facts without inventing commerce or inventory claims', async () => {

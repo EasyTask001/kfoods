@@ -40,7 +40,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Runtime audit: `npm audit --omit=dev`; tooling audit: `npm audit`.
 
 ## Publishing prerequisites
-- Set `NEXT_PUBLIC_SITE_URL` to the owner-verified HTTPS origin **before the build**. `https://kfoods.us` is a provisional fallback inferred from the email only, not verified ownership or deployment. Protect/noindex any public staging at the hosting layer.
+- Set `NEXT_PUBLIC_SITE_URL` to the owner-verified HTTPS origin **before the build**. The fallback is `https://www.kfoods.us`, the live canonical host (apex `https://kfoods.us` 308-redirects to www); owner-confirmed 2026-11-29. Protect/noindex any public staging at the hosting layer.
 - Confirm contact/address, catalogue packaging consistency, nutrition/health claims, GTINs, case/pallet details, delivery capability, live availability and certification evidence with the owner.
 - Confirm with the owner that the Afreen partner range, its copy and its AI-generated illustrations may be published, and that origin/availability/presentation wording matches what Afreen will actually confirm per enquiry.
 - Analytics is off by default. Existing Vercel Analytics loads only when `VERCEL=1` AND `NEXT_PUBLIC_ENABLE_ANALYTICS=true`; do not enable tracking or services silently.
