@@ -65,7 +65,7 @@ The script derives `public/social-card.png` and `public/product-range.csv` from 
 
 ## Before publishing — owner approval required
 
-1. Confirm the public HTTPS domain. Set `NEXT_PUBLIC_SITE_URL` before the build; the `https://kfoods.us` fallback is provisional, inferred from the email address only.
+1. Confirm the public HTTPS domain. Set `NEXT_PUBLIC_SITE_URL` before the build; the fallback is `https://www.kfoods.us`, the live canonical host (owner-confirmed 2026-11-29).
 2. Confirm business contacts, current product packaging/copy, nutrition/health claims, availability, SKU identifiers, case/pallet details and applicable compliance/certification evidence. Existing catalogue facts have not been independently certified. Also confirm permission to publish the Afreen partner range, its copy and its AI-generated illustrations, and that the "confirmed per enquiry" wording matches Afreen's actual terms.
 3. Approve the visual design and buyer wording. Retailer names are audience/resource references, **not partnership or stockist claims**.
 4. Choose and approve hosting/deployment. Protect public staging from indexing. Configure Search Console/Bing and submit the sitemap after domain verification.

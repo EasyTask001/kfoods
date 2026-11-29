@@ -6,13 +6,15 @@ import type { Product } from './products-data'
  * Publishing prerequisite: set NEXT_PUBLIC_SITE_URL to the owner-verified HTTPS
  * origin (for example, https://www.example.com) BEFORE the production build.
  * Rebuild after changing it; metadata, JSON-LD, robots and sitemap share it.
- * https://kfoods.us is a provisional fallback inferred ONLY from the existing
- * info@kfoods.us email, NOT a verified deployment or proof of domain ownership.
- * Keep preview environments access-controlled/noindex at the hosting layer.
- * Never publish this fallback without the owner's domain confirmation.
+ * Fallback is https://www.kfoods.us, the live canonical host: the apex
+ * https://kfoods.us 308-redirects to www, so the sitemap, canonical and og:url
+ * must match the host Google actually serves. Owner-confirmed 2026-11-29 —
+ * the old apex fallback caused the Search Console "Page with redirect"
+ * validation failure. Keep preview environments access-controlled/noindex
+ * at the hosting layer.
  */
 export function resolveSiteUrl(configuredUrl?: string): string {
-  const value = configuredUrl || 'https://kfoods.us'
+  const value = configuredUrl || 'https://www.kfoods.us'
   try {
     const url = new URL(value)
     if (
